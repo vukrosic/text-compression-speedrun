@@ -1,0 +1,5 @@
+out/
+data/enwik6
+__pycache__/
+*.pyc
+.DS_Store

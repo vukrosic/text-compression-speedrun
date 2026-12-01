@@ -1,0 +1,7 @@
+{
+  "name": "Vuk Rosić",
+  "github": "vukrosic",
+  "date": "2026-12-01",
+  "device": "Apple M4 CPU, 4 threads, torch 2.8.0, Python 3.12.8",
+  "description": "Byte-level MLP, 16 bytes of context, 2 hidden layers of 1024, Adam step after every byte, 100 streams"
+}
