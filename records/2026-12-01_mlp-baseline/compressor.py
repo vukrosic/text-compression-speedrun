@@ -9,6 +9,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+import online  # common/online.py: arithmetic coder + driver
+
 STREAMS = 100        # streams coded side by side; must divide 1,000,000
 CONTEXT = 16         # bytes of context
 EMBED = 32           # numbers per context byte
@@ -36,3 +38,11 @@ class Compressor(nn.Module):
         self.opt.step()
         self.opt.zero_grad(set_to_none=True)
         self.ctx = torch.cat([self.ctx[:, 1:], x[:, None]], 1)
+
+
+def compress(data):
+    return online.compress(Compressor, data)
+
+
+def decompress(archive):
+    return online.decompress(Compressor, archive)

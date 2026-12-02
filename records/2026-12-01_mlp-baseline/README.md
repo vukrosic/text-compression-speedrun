@@ -1,6 +1,6 @@
-# MLP baseline: 335,512 bytes (2.684 bits per byte)
+# MLP baseline: 335,572 bytes (2.685 bits per byte)
 
-A byte-level MLP with 1,845,536 parameters that starts from random weights and learns while it codes.
+A byte-level MLP with 1,845,536 parameters that starts from random weights and learns while it codes, using the arithmetic coder in `common/online.py`.
 
 - Context: the last 16 bytes of the stream, each a learned 32-number vector.
 - Network: two hidden layers of 1024 with GELU, 256 logits.
@@ -9,9 +9,7 @@ A byte-level MLP with 1,845,536 parameters that starts from random weights and l
 
 | | |
 |---|---|
-| total | 335,512 bytes = 334,952 archive + 560 decompressor |
-| bits per byte | 2.684 ± 0.020 |
-| FLOPs | 2.23e13 of 2.5e13 (1.115e13 each direction) |
-| time | 64 s compress + 70 s decompress, 2:17 wall, Apple M4 CPU |
+| total | 335,572 bytes = 334,956 archive + 616 decompressor |
+| time | 54 s compress + 60 s decompress, Apple M4 CPU, 4 threads |
 
-It beats gzip -9 (355,779 bytes). It loses to zstd -22 (300,058), xz -9e (290,732), bzip2 -9 (281,323) and brotli -q 11 (281,012). A 1 MB file is short for a model that starts from nothing: it is still learning at the end.
+It beats gzip -9 (355,779 bytes) and loses to bzip2 and xz. A 1 MB file is short for a model that starts from nothing: it is still learning at the end. First scored on 2026-12-01 under the version 1 rules (FLOP budget) at 335,512 bytes; rescored under version 2 with the `compress`/`decompress` interface (+56 bytes: the wrapper code and a 4-byte length header).

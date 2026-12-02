@@ -1,23 +1,17 @@
 {
   "name": "text-compression-speedrun",
-  "version": 1,
+  "version": 2,
   "file": "data/enwik6",
   "n_bytes": 1000000,
   "sha256": "369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad",
   "metric": "total_bytes",
   "lower_is_better": true,
-  "budget": 25000000000000.0,
-  "constraint": "flops, compress + decompress, counted by common/flops.py",
-  "counter": "all-ops-v1",
   "threads": 4,
-  "eval_items": 1000,
-  "decimals": 3,
   "record_files": [
     "README.md",
     "submission.json",
     "compressor.py",
-    "train.log",
-    "per_item.json"
+    "train.log"
   ],
   "submission_fields": [
     "name",
@@ -25,5 +19,6 @@
     "date",
     "device"
   ],
-  "min_gain_fraction": 0.001
+  "min_gain_fraction": 0.001,
+  "allowed": "any lossless compressor; Python standard library, numpy, torch, common/online.py"
 }

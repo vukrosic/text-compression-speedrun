@@ -1,25 +1,26 @@
-  compress         100/1,000,000 bytes  8.0078 bits per byte so far  1.12e+09 FLOPs  0s
-  compress     100,100/1,000,000 bytes  3.4376 bits per byte so far  1.12e+12 FLOPs  6s
-  compress     200,100/1,000,000 bytes  3.0954 bits per byte so far  2.23e+12 FLOPs  12s
-  compress     300,100/1,000,000 bytes  2.9538 bits per byte so far  3.35e+12 FLOPs  19s
-  compress     400,100/1,000,000 bytes  2.8689 bits per byte so far  4.46e+12 FLOPs  25s
-  compress     500,100/1,000,000 bytes  2.8207 bits per byte so far  5.58e+12 FLOPs  31s
-  compress     600,100/1,000,000 bytes  2.7750 bits per byte so far  6.69e+12 FLOPs  37s
-  compress     700,100/1,000,000 bytes  2.7358 bits per byte so far  7.81e+12 FLOPs  44s
-  compress     800,100/1,000,000 bytes  2.7099 bits per byte so far  8.92e+12 FLOPs  50s
-  compress     900,100/1,000,000 bytes  2.6911 bits per byte so far  1e+13 FLOPs  57s
-  compress   1,000,000/1,000,000 bytes  2.6796 bits per byte so far  1.11e+13 FLOPs  64s
-  decompress       100/1,000,000 bytes  0s
-  decompress   100,100/1,000,000 bytes  6s
-  decompress   200,100/1,000,000 bytes  13s
-  decompress   300,100/1,000,000 bytes  20s
-  decompress   400,100/1,000,000 bytes  28s
-  decompress   500,100/1,000,000 bytes  35s
-  decompress   600,100/1,000,000 bytes  42s
-  decompress   700,100/1,000,000 bytes  49s
-  decompress   800,100/1,000,000 bytes  56s
-  decompress   900,100/1,000,000 bytes  63s
-  decompress 1,000,000/1,000,000 bytes  70s
-result {"total_bytes": 335512, "bpb": 2.6841, "bpb_se": 0.01964, "bpb_text": "2.684 \u00b1 0.020", "archive_bytes": 334952, "decompressor_bytes": 560, "n_bytes": 1000000, "lossless": true, "flops": 22299000000000.0, "compress_flops": 11149500000000.0, "decompress_flops": 11149500000000.0, "counter": "all-ops-v1", "version": 1, "nonstandard_ops": ["cumsum"], "compress_seconds": 63.9, "decompress_seconds": 70.0, "threads": 4}
-ok: lossless, 335,512 bytes (2.684 ± 0.020 bits per byte), 2.23e+13 of 2.5e+13 FLOPs
-nice -n 10 python3 eval.py $R/compressor.py --record  166.36s user 46.65s system 155% cpu 2:17.35 total
+compress ...
+  compress         100/1,000,000 bytes
+  compress     100,100/1,000,000 bytes
+  compress     200,100/1,000,000 bytes
+  compress     300,100/1,000,000 bytes
+  compress     400,100/1,000,000 bytes
+  compress     500,100/1,000,000 bytes
+  compress     600,100/1,000,000 bytes
+  compress     700,100/1,000,000 bytes
+  compress     800,100/1,000,000 bytes
+  compress     900,100/1,000,000 bytes
+  compress   1,000,000/1,000,000 bytes
+decompress ...
+  decompress       100/1,000,000 bytes
+  decompress   100,100/1,000,000 bytes
+  decompress   200,100/1,000,000 bytes
+  decompress   300,100/1,000,000 bytes
+  decompress   400,100/1,000,000 bytes
+  decompress   500,100/1,000,000 bytes
+  decompress   600,100/1,000,000 bytes
+  decompress   700,100/1,000,000 bytes
+  decompress   800,100/1,000,000 bytes
+  decompress   900,100/1,000,000 bytes
+  decompress 1,000,000/1,000,000 bytes
+result {"total_bytes": 335572, "bpb": 2.68458, "archive_bytes": 334956, "decompressor_bytes": 616, "n_bytes": 1000000, "lossless": true, "version": 2, "threads": 4, "compress_seconds": 53.5, "decompress_seconds": 60.0}
+ok: lossless, 335,572 bytes = 334,956 archive + 616 decompressor (2.685 bits per byte), 53.5 s compress + 60.0 s decompress
